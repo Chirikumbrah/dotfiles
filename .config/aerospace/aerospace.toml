@@ -10,9 +10,10 @@ focus-follows-mouse.enabled = false
 auto-reload-config = true
 
 [mode.main.binding]
-    alt-enter = 'exec-and-forget open /Applications/Alacritty.app'
     ctrl-enter = 'exec-and-forget open /Applications/Alacritty.app'
-    alt-shift-e = 'exec-and-forget open -a /System/Library/CoreServices/Finder.app'
+    ctrl-cmd-enter = 'exec-and-forget open /Applications/Alacritty.app'
+    ctrl-cmd-e = 'exec-and-forget open -a /System/Library/CoreServices/Finder.app'
+    ctrl-cmd-w = 'exec-and-forget open -a /Applications/Helium.app'
     alt-space = 'exec-and-forget open -a /System/Library/CoreServices/Finder.app'
     f16 = 'exec-and-forget ~/.config/scripts/system/macos-mic/toggle.sh'
 
