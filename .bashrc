@@ -1,31 +1,48 @@
-case $- in *i*) ;; *) return;; esac
-_gp(){ b=$(git rev-parse --abbrev-ref HEAD 2>/dev/null); [[ $b == HEAD ]]&&b=$(git rev-parse --short HEAD 2>/dev/null); [[ $b ]]&&printf ':\033[33m%s\033[00m' "$b"; }
-shopt -s histappend
+[[ $- == *i* ]] || return
+_have() { command -v "$1" >/dev/null 2>&1; }
+_path_add() { [[ -d $1 && ":$PATH:" != *":$1:"* ]] && PATH="$1:$PATH"; }
 
-export EDITOR=nvim VISUAL=nvim GPG_TTY=${GPG_TTY:-$(tty)} \
-  PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND; }history -a" \
-  PS1='\[\033[34m\]\w\[\033[00m\]$(_gp)\$ ' \
-  CARGO_HOME=$HOME/.cargo GOPATH=$HOME/.go KEYTIMEOUT=1 CLIPBOARD_NOGUI=1 \
-  LANG=en_US.UTF-8 GIT_COMPLETION_SHOW_ALL_COMMANDS=1 \
-  HISTCONTROL=erasedups:ignoreboth HISTSIZE=100000 HISTFILESIZE=100000 \
-  HISTIGNORE="ls:ls -la:ls -l:ls -a:pwd:clear:exit:history:bg:fg:jobs:cd:cd -:cd ..:cd ~" \
-  KUBECONFIG=~/.kube/config:~/Documents/mine/homelab/talos-k8s/generated/kubeconfig \
-  TALOSCONFIG=~/Documents/mine/homelab/talos-k8s/generated/talosconfig \
-  PATH="$PATH:$HOME/.local/bin:$HOME/.config/scripts:$HOME/.orbstack/bin:$HOME/.cargo/bin:$HOME/.go/bin"
+_gp() {
+  local b
+  b=$(git symbolic-ref --short -q HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || return
+  printf ':\001\033[33m\002%s\001\033[00m\002' "$b"
+}
+PS1='\[\e[34m\]\w\[\e[0m\]$(_gp)\$ '
 
-alias ll='ls -halF' ls='ls -h --color' grep='grep --color' k9s='TERM=xterm-256color k9s' \
-  brew-dump='brew bundle dump --file=~/.config/homebrew/Brewfile --force'
+shopt -s histappend checkwinsize
+HISTCONTROL=ignoreboth:erasedups
+HISTSIZE=100000 HISTFILESIZE=100000
 
-if [[ "$OSTYPE" == "darwin"* ]]; then
-  . "/opt/homebrew/etc/profile.d/bash_completion.sh"
-  . "/opt/homebrew/etc/profile.d/bash-preexec.sh"
-  . "/Library/Developer/CommandLineTools/usr/share/git-core/git-completion.bash"
-  PATH="$PATH:/Applications/Postgres.app/Contents/Versions/latest/bin"
-  export PATH="$PATH:/Library/Frameworks/Python.framework/Versions/3.12/bin"
+# set -o vi
+# for s in 'keyseq-timeout 10' 'show-mode-in-prompt on' 'vi-ins-mode-string \1\e[6 q\2' 'vi-cmd-mode-string \1\e[2 q\2'; do bind "set $s"; done
+# for k in l:clear-screen a:beginning-of-line e:end-of-line; do bind -m vi-insert "\"\\C-${k%%:*}\": ${k#*:}"; done
+
+export EDITOR=nvim VISUAL=nvim LANG=en_US.UTF-8 GOPATH=$HOME/.go CLIPBOARD_NOGUI=1 GIT_COMPLETION_SHOW_ALL_COMMANDS=1
+export GPG_TTY=${GPG_TTY:-$(tty)}
+export KUBECONFIG=$HOME/.kube/config:$HOME/Documents/mine/homelab/talos-k8s/generated/kubeconfig
+export TALOSCONFIG=$HOME/Documents/mine/homelab/talos-k8s/generated/talosconfig
+
+for d in "$HOME/.local/bin" "$HOME/.config/scripts" "$HOME/.cargo/bin" \
+         "$HOME/.go/bin" "$HOME/.orbstack/bin"; do _path_add "$d"; done
+
+if [[ $OSTYPE == darwin* ]]; then
+  [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+  for f in "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh" \
+           /Library/Developer/CommandLineTools/usr/share/git-core/git-completion.bash; do
+    [[ -r $f ]] && . "$f"
+  done
+  _path_add /Applications/Postgres.app/Contents/Versions/latest/bin
+  _path_add /Library/Frameworks/Python.framework/Versions/3.12/bin
 else
-    . /usr/share/bash-completion/bash_completion || . /etc/bash_completion || :
+  shopt -oq posix || . /usr/share/bash-completion/bash_completion 2>/dev/null \
+                  || . /etc/bash_completion 2>/dev/null
 fi
 
-eval "$(zoxide init bash)" && eval "$(fzf --bash)"
-eval "$(atuin init bash --disable-up-arrow --disable-ai)"
-[[ -r  "$CARGO_HOME/env" ]] && . "$CARGO_HOME/env"
+if ls --color=auto / >/dev/null 2>&1; then alias ls='ls -h --color=auto'; else alias ls='ls -hG'; fi
+alias ll='ls -halF' grep='grep --color=auto' \
+      k9s='TERM=xterm-256color k9s' \
+      brew-dump='brew bundle dump --file=~/.config/homebrew/Brewfile --force'
+
+_have zoxide && eval "$(zoxide init bash)"
+_have fzf    && eval "$(fzf --bash)"
+_have atuin  && eval "$(atuin init bash --disable-up-arrow --disable-ai)"
