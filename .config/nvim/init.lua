@@ -23,8 +23,8 @@ vim.filetype.add({
     [".*%.conf$"] = "nginx", [".*%.conf%.tmpl"] = "nginx", },
 })
 
-vim.lsp.enable({ "basedpyright", "bashls", "clangd", "dockerls", "gopls", "helm_ls", "jsonls", "lua_ls", "marksman",
-  "ruff", "terraformls", "tflint", "yamlls", "taplo" })
+vim.lsp.enable({ "basedpyright", "bashls", "clangd", "dockerls", "gopls", "helm_ls",
+  "jsonls", "lua_ls", "marksman", "ruff", "terraformls", "tflint", "yamlls", "taplo" })
 
 vim.pack.add(vim.tbl_map(function(repo)
   return { src = "https://github.com/" .. repo }
@@ -34,23 +34,21 @@ end, { "romus204/tree-sitter-manager.nvim", "olexsmir/gopher.nvim", "neovim/nvim
 
 vim.keymap.set({ "n", "v" }, "<leader>y", '"+y')
 vim.keymap.set({ "n", "v" }, "<leader>P", '"+P')
-vim.keymap.set({ "n", "v" }, "<leader>u", vim.cmd.Undotree, { silent = true })
 vim.keymap.set("n", "<leader>t", [[<cmd>%s/\s\+$//e | noh<cr>]], { silent = true })
 vim.keymap.set("n", "<leader>s", vim.lsp.buf.document_symbol, { silent = true })
 vim.keymap.set("n", "<leader>S", vim.lsp.buf.workspace_symbol, { silent = true })
 vim.keymap.set("n", "<leader>d", vim.diagnostic.setqflist, { silent = true })
 vim.keymap.set("n", "<leader>g", require("mini.diff").toggle_overlay, { silent = true })
 vim.keymap.set("n", "<leader>/", ":Pick grep<cr>", { silent = true })
-vim.keymap.set("n", "<leader><leader>",
-  function() MiniPick.builtin.cli({ command = { 'rg', '-g', '!.git/*', '--files', '-.' } }) end, { silent = true })
+vim.keymap.set("n", "<leader><leader>", function() MiniPick.builtin.cli({
+  command = { 'rg', '-g', '!.git/*', '--files', '-.', '--no-ignore' } }) end, { silent = true })
 vim.keymap.set("n", "<leader>=", function()
     require("conform").setup({ formatters_by_ft = { go = { "goimports" } } })
     require("conform").format({ async = true, timeout = 500, lsp_format = "fallback" })
 end, { desc = "Format buffer" })
 
 vim.api.nvim_create_autocmd("TextYankPost", { callback = function() vim.hl.on_yank({ timeout = 400 }) end, })
-vim.api.nvim_create_autocmd("FileType", {
-  callback = function()
+vim.api.nvim_create_autocmd("FileType", { callback = function()
     if vim.bo.filetype == "go" then require("gopher").setup({ gotag = { transform = "camelcase" } }) end
   end
 })
