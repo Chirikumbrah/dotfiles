@@ -6,7 +6,7 @@ vim.opt.path:append({ "**", "**/.*/**" })
 vim.opt.wildoptions:append({ "fuzzy" })
 vim.o.winborder = "bold"
 vim.o.complete = "o,.,w,b,u,t"
-vim.o.completeopt = "menu,menuone,popup,fuzzy,noinsert"
+vim.o.completeopt = "menu,menuone,popup,fuzzy,noinsert,pathopt"
 for _, opt in ipairs({ "shiftwidth", "tabstop", "softtabstop" }) do vim.o[opt] = 2 end
 for _, opt in ipairs({ "cursorcolumn", "cursorline", "expandtab", "ignorecase", "incsearch", "list", "number",
   "shiftround", "smartcase", "smartindent", "smoothscroll", "undofile", }) do vim.o[opt] = true end
@@ -29,7 +29,7 @@ vim.lsp.enable({ "basedpyright", "bashls", "clangd", "dockerls", "gopls", "helm_
 vim.pack.add(vim.tbl_map(function(repo)
   return { src = "https://github.com/" .. repo }
 end, { "romus204/tree-sitter-manager.nvim", "olexsmir/gopher.nvim", "neovim/nvim-lspconfig", "mason-org/mason.nvim",
-  "owallb/mason-auto-install.nvim", "nvim-mini/mini.diff", "stevearc/conform.nvim", "ibhagwan/fzf-lua", "nvim-mini/mini.pick"
+  "owallb/mason-auto-install.nvim", "nvim-mini/mini.diff", "stevearc/conform.nvim", "nvim-mini/mini.pick"
 }))
 
 vim.keymap.set({ "n", "v" }, "<leader>y", '"+y')
