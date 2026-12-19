@@ -47,7 +47,7 @@ vim.keymap.set("n", "<leader>=", function()
     require("conform").format({ async = true, timeout = 500, lsp_format = "fallback" })
 end, { desc = "Format buffer" })
 
-vim.api.nvim_create_autocmd("TextYankPost", { callback = function() vim.hl.on_yank({ timeout = 400 }) end, })
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, { callback = function() vim.hl.hl_op({ timeout = 400 }) end })
 vim.api.nvim_create_autocmd("FileType", { callback = function()
     if vim.bo.filetype == "go" then require("gopher").setup({ gotag = { transform = "camelcase" } }) end
   end
