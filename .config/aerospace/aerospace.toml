@@ -25,9 +25,6 @@ auto-reload-config = true
     alt-k = 'focus up'
     alt-l = 'focus right'
 
-    alt-n = 'workspace next'
-    alt-p = 'workspace prev'
-
     ctrl-shift-n = ['focus-monitor next', 'move-mouse window-force-center']
     ctrl-shift-p = ['focus-monitor prev', 'move-mouse window-force-center']
 
@@ -175,6 +172,7 @@ auto-reload-config = true
         || test %{app-bundle-id} = com.bitwarden.desktop \
         || test %{app-bundle-id} = com.apple.Music \
         || test %{app-bundle-id} = com.swinsian.Swinsian \
+        || test %{app-bundle-id} = org.videolan.vlc \
         || test %{app-bundle-id} = com.apple.Passwords \
         || test %{app-bundle-id} = io.ente.auth.mac \
         || test %{app-bundle-id} = com.apple.AppStore"""
