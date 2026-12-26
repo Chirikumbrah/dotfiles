@@ -1,29 +1,34 @@
-tap "blendle/blendle", trusted: true
+tap "addlayer-io/tap"
+tap "blendle/blendle"
+tap "frankhommers/tap"
 tap "hashicorp/tap", trusted: true
+tap "iebb/termgram", "https://github.com/iebb/termgram.git"
 tap "int128/kubelogin", trusted: true
-tap "janosmiko/tap", trusted: true
+tap "janosmiko/tap", trusted: { formulae: ["lfk"] }
 tap "mediosz/tap", trusted: true
 tap "nikitabobko/tap", trusted: true
-tap "tabularisdb/tabularis", "https://github.com/TabularisDB/homebrew-tabularis", trusted: true
+tap "tabularisdb/tabularis", "https://github.com/TabularisDB/homebrew-tabularis", trusted: { casks: ["tabularis"] }
 tap "y3owk1n/tap", trusted: true
 # GitOps Continuous Delivery for Kubernetes
 brew "argocd"
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
+# Text-based UI library
+brew "ncurses"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
-# Programmable completion for Bash 4.2+
-brew "bash-completion@2"
-# Preexec and precmd functions for Bash (like Zsh)
-brew "bash-preexec"
 # Bash beautifier
 brew "beautysh"
+# Generic-purpose lossless compression algorithm by Google
+brew "brotli"
 # CLI to install, manage & troubleshoot Kubernetes clusters running Cilium
 brew "cilium-cli"
 # Cut, copy, and paste anything, anywhere, all from the terminal
 brew "clipboard"
 # Cloudflare Tunnel client (formerly Argo Tunnel)
 brew "cloudflared"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # Command-line fuzzy finder written in Go
@@ -36,18 +41,30 @@ brew "git-filter-repo"
 brew "gnupg"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
+# Fast linters runner for Go
+brew "golangci-lint"
+# Like cURL, but for gRPC
+brew "grpcurl"
 # Kubernetes package manager
 brew "helm"
 # CLI wrapper for basic network utilities on macOS - ip command
 brew "iproute2mac"
+# Implementation of malloc emphasizing fragmentation avoidance
+brew "jemalloc"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # Kubernetes CLI To Manage Your Clusters In Style!
 brew "k9s"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# AI coding agent for your terminal
+brew "kimi-code"
 # Tool that can switch between kubectl contexts easily and create aliases
 brew "kubectx"
 # Kubernetes command-line interface
 brew "kubernetes-cli"
+# Asynchronous event library
+brew "libevent"
 # Move files and folders to the trash
 brew "macos-trash"
 # Make/rake-like build tool using Go
@@ -62,14 +79,14 @@ brew "mole"
 brew "mtr"
 # NCurses Disk Usage
 brew "ncdu"
+# Clean C library for processing UTF-8 Unicode data
+brew "utf8proc"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Cross-platform realtime network diagnostics TUI
 brew "netwatch"
 # Port scanning utility for large networks
 brew "nmap"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
 # Open source suite of directory software
 brew "openldap"
 # Pinentry for GPG on Mac
@@ -88,14 +105,14 @@ brew "sl"
 brew "stow"
 # CLI for out-of-band management of Kubernetes nodes created by Talos
 brew "talosctl"
-# Terminal multiplexer
-brew "tmux"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Parser generator tool
 brew "tree-sitter-cli"
 # Maintained ctags implementation
 brew "universal-ctags"
+# Vim-like text editor
+brew "vis"
 # Executes a program periodically, showing output fullscreen
 brew "watch"
 # Blazing fast terminal file manager written in Rust, based on async I/O
@@ -107,40 +124,48 @@ brew "zoxide"
 # Additional completion definitions for zsh
 brew "zsh-completions"
 # Quick Kubernetes Namespace and Context Switchers
-brew "blendle/blendle/kns"
+brew "blendle/blendle/kns", trusted: true
 # Terraform
-brew "hashicorp/tap/terraform"
+brew "hashicorp/tap/terraform", trusted: true
 # Vault
-brew "hashicorp/tap/vault"
+brew "hashicorp/tap/vault", trusted: true
 # A kubectl plugin for Kubernetes OpenID Connect authentication
-brew "int128/kubelogin/kubelogin"
+brew "int128/kubelogin/kubelogin", trusted: true
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace"
 # GPU-accelerated terminal emulator
 cask "alacritty"
 # Android SDK component
 cask "android-platform-tools"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
-# Web browser focusing on privacy
-cask "brave-browser"
 # Server and cloud storage browser
 cask "cyberduck"
+cask "addlayer-io/tap/dbine"
+# Presentation editor
+cask "deckcraft"
 # Desktop client for Ente Auth
 cask "ente-auth"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
+# Ubuntu Mono patched with Nerd Fonts developer icons
 cask "font-ubuntu-mono-nerd-font"
 # Audio converter and CD ripper
 cask "freac"
+# Spreadsheet editor
+cask "gridcraft"
+# Platform for building proxies to bypass network restrictions
+cask "happ"
+# Chromium-based web browser
+cask "helium-browser"
 # Testing client for REST, GraphQL, and HTTP APIs
 cask "httpie-desktop"
+# Audio tagger focusing on efficiency
+cask "kid3"
 # Open-source cross-platform alternative to AirDrop
 cask "localsend"
-# Tag editor for digital music
-cask "meta"
+# Ventoy installer and disk image flasher
+cask "mactoy"
 # Desktop sync client for Nextcloud software products
 cask "nextcloud"
-# Client program for the OpenVPN Access Server
-cask "openvpn-connect"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Archive manager for data compression and backups
@@ -148,17 +173,15 @@ cask "rar"
 # Screenshot measurement and annotation tool
 cask "shottr"
 # Music player
-cask "swinsian"
+cask "swinsian", pin: true
 # Real time file synchronisation software
 cask "syncthing-app"
-# Lightweight, developer-focused database management tool
-cask "tabularisdb/tabularis/tabularis"
-# Desktop client for Telegram messenger
-cask "telegram-desktop"
 # Open-source BitTorrent client
 cask "transmission"
 # Free and open-source OpenVPN client
 cask "tunnelblick"
+# Word processor
+cask "wordcraft"
 # Video communication and virtual meeting platform
 cask "zoom"
 mas "Bitwarden", id: 1352778147
